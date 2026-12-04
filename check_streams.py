@@ -26,3 +26,10 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
 report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"test":"ffmpeg_decode_8s","channels":results}
 Path("status.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print(json.dumps(report,ensure_ascii=False))
+
+history_path=Path("history.json")
+history=json.loads(history_path.read_text()) if history_path.exists() else []
+cutoff=datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(hours=72)
+history=[x for x in history if datetime.datetime.fromisoformat(x["checked_at"])>=cutoff]
+history.append(report)
+history_path.write_text(json.dumps(history,ensure_ascii=False,indent=2))
