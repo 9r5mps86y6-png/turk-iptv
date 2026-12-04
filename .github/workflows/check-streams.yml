@@ -5,6 +5,8 @@ on:
     - cron: '7,37 * * * *'
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: iptv-health
   cancel-in-progress: false
@@ -24,3 +26,23 @@ jobs:
           git add status.json Turk-TV-V2.m3u
           git diff --cached --quiet || git commit -m "Update IPTV health report"
           git push
+      - name: Prepare public site
+        run: |
+          mkdir -p public
+          cp index.html Turk-TV-V2.m3u status.json public/
+          for f in tv.m3u tv.txt; do
+            if [ -f "$f" ]; then cp "$f" public/; fi
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy updated IPTV site
+        id: deployment
+        uses: actions/deploy-pages@v4
