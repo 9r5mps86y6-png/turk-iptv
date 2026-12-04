@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-12-04T10:13:37.092353+00:00",
+  "channels": [
+    {
+      "name": "TRT 1",
+      "reachable": false,
+      "changed": false,
+      "protected": true
+    },
+    {
+      "name": "ATV",
+      "reachable": false,
+      "changed": false,
+      "protected": false
+    },
+    {
+      "name": "Kanal D",
+      "reachable": true,
+      "changed": false,
+      "protected": true
+    },
+    {
+      "name": "Show TV",
+      "reachable": true,
+      "changed": false,
+      "protected": false
+    },
+    {
+      "name": "Star TV",
+      "reachable": false,
+      "changed": false,
+      "protected": false
+    },
+    {
+      "name": "NOW TV",
+      "reachable": true,
+      "changed": false,
+      "protected": false
+    },
+    {
+      "name": "TV8",
+      "reachable": true,
+      "changed": false,
+      "protected": false
+    },
+    {
+      "name": "Kanal 7",
+      "reachable": false,
+      "changed": false,
+      "protected": false
+    },
+    {
+      "name": "TRT Haber",
+      "reachable": true,
+      "changed": false,
+      "protected": true
+    },
+    {
+      "name": "CNN Turk",
+      "reachable": false,
+      "changed": false,
+      "protected": false
+    },
+    {
+      "name": "NTV",
+      "reachable": false,
+      "changed": false,
+      "protected": false
+    }
+  ]
+}
