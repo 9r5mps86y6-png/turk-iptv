@@ -1,0 +1,35 @@
+{
+  "TRT 1": [
+    "https://tv-trt1.medya.trt.com.tr/master_720.m3u8"
+  ],
+  "ATV": [
+    "https://trkvz-live.daioncdn.net/atv/atv.m3u8"
+  ],
+  "Kanal D": [
+    "https://demiroren-live.daioncdn.net/kanald/kanald.m3u8"
+  ],
+  "Show TV": [
+    "https://ciner-live.daioncdn.net/showtv/showtv.m3u8"
+  ],
+  "Star TV": [
+    "https://dogus-live.daioncdn.net/startv/playlist.m3u8"
+  ],
+  "NOW TV": [
+    "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8"
+  ],
+  "TV8": [
+    "https://tv8-live.daioncdn.net/tv8/tv8.m3u8"
+  ],
+  "Kanal 7": [
+    "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8"
+  ],
+  "TRT Haber": [
+    "https://tv-trthaber.medya.trt.com.tr/master_720.m3u8"
+  ],
+  "CNN Turk": [
+    "https://live.duhnet.tv/S2/HLS_LIVE/cnnturknp/playlist.m3u8"
+  ],
+  "NTV": [
+    "https://dogus-live.daioncdn.net/ntv/playlist.m3u8"
+  ]
+}
