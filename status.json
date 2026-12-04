@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-04T10:13:37.092353+00:00",
+  "checked_at": "2026-12-04T10:18:44.346687+00:00",
   "channels": [
     {
       "name": "TRT 1",
-      "reachable": false,
+      "reachable": true,
       "changed": false,
       "protected": true
     },
@@ -39,7 +39,7 @@
     },
     {
       "name": "TV8",
-      "reachable": true,
+      "reachable": false,
       "changed": false,
       "protected": false
     },
