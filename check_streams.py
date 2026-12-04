@@ -17,9 +17,23 @@ def probe(url, depth=0):
         req=urllib.request.Request(urllib.parse.urljoin(base,items[-1]),headers={"User-Agent":"Mozilla/5.0","Range":"bytes=0-1023"})
         with urllib.request.urlopen(req,timeout=12) as r: return bool(r.read(1024))
     except Exception: return False
-entries=[(lines[i].rsplit(",",1)[-1],lines[i+1]) for i in range(len(lines)-1) if lines[i].startswith("#EXTINF")]
+alternatives=json.loads(Path("alternatives.json").read_text())
+protected={"TRT 1","TRT Haber","Kanal D"}
+entries=[(i,lines[i].rsplit(",",1)[-1],lines[i+1]) for i in range(len(lines)-1) if lines[i].startswith("#EXTINF")]
+def check(e):
+    i,name,url=e
+    if probe(url): return (i,name,url,True,False)
+    if name not in protected:
+        for alt in alternatives.get(name,[]):
+            if alt!=url and alt.startswith("https://") and probe(alt) and probe(alt):
+                return (i,name,alt,True,True)
+    return (i,name,url,False,False)
 with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-    results=list(pool.map(lambda e:probe(e[1]),entries))
-report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"channels":[{"name":e[0],"reachable":ok} for e,ok in zip(entries,results)]}
+    results=list(pool.map(check,entries))
+for i,name,url,ok,changed in results:
+    if changed: lines[i+1]=url
+if any(x[4] for x in results):
+    p.write_bytes(("\r\n".join(lines)+"\r\n").encode("utf-8"))
+report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"channels":[{"name":name,"reachable":ok,"changed":changed,"protected":name in protected} for i,name,url,ok,changed in results]}
 Path("status.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print(json.dumps(report,ensure_ascii=False))
